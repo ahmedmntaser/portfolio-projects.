@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Contract Auditor - مدقق العقود الذكية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ مدقق العقود الذكية بالذكاء الاصطناعي</h1>
+            <p>قم بلصق كود Solidity الخاص بك وسيقوم الذكاء الاصطناعي بتحليله واكتشاف الثغرات الأمنية.</p>
+        </header>
+        
+        <main>
+            <div class="editor-section">
+                <textarea id="code-editor" placeholder="// قم بلصق كود العقد الذكي الخاص بك هنا...
+contract VulnerableBank {
+  mapping(address => uint) balances;
+  function withdraw() public {
+    uint bal = balances[msg.sender];
+    require(bal > 0);
+    (bool sent, ) = msg.sender.call{value: bal}('');
+    require(sent);
+    balances[msg.sender] = 0;
+  }
+}"></textarea>
+                <button id="audit-button" class="btn primary">🔍 بدء الفحص الذكي</button>
+            </div>
+            
+            <div id="results-section" class="hidden card">
+                <h2>📊 التقرير الأمني</h2>
+                <div id="loading" class="hidden">
+                    <div class="spinner"></div>
+                    <p>جاري تحليل الكود باستخدام الذكاء الاصطناعي...</p>
+                </div>
+                <div id="report-content" class="hidden">
+                    <div class="alert danger">
+                        <strong>⚠️ ثغرة حرجة (Critical):</strong> هجوم إعادة الدخول (Reentrancy Attack). <br>
+                        السطر: <code>(bool sent, ) = msg.sender.call{value: bal}('');</code> <br>
+                        أنت تقوم بتعديل الرصيد <code>balances[msg.sender] = 0;</code> بعد إرسال الأموال. يجب اتباع نمط Checks-Effects-Interactions وتحديث الرصيد قبل الإرسال.
+                    </div>
+                    <div class="alert warning">
+                        <strong>⚡ متواضع (Warning):</strong> إصدار المترجم (Compiler Version) غير محدد بدقة، يفضل استخدام pragma دقيق لتجنب مشاكل التوافق والتحديثات غير المتوقعة.
+                    </div>
+                    <p class="suggestion"><strong>💡 توصية الذكاء الاصطناعي:</strong> لتعزيز الأمان، ننصح باستخدام مكتبة <code>ReentrancyGuard</code> المقدمة من OpenZeppelin.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
