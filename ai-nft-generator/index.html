@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI NFT Generator - مُولّد الفن اللامركزي</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Ethers.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-wrapper">
+        <nav>
+            <div class="logo">🎨 AI<span>NFT</span></div>
+            <button id="connect-wallet" class="btn outline">ربط MetaMask</button>
+            <span id="wallet-address" class="hidden"></span>
+        </nav>
+
+        <header>
+            <h1>تخيّل، ولّد، وقم بالسكّ في البلوكشين</h1>
+            <p>أدخل وصفاً لما تتخيله، وسيقوم الذكاء الاصطناعي برسمه لتتمكن من تحويله إلى أصل رقمي مسجل!</p>
+        </header>
+
+        <main>
+            <div class="studio-container">
+                <div class="input-panel">
+                    <label for="prompt">الوصف النصي للصورة (Prompt):</label>
+                    <textarea id="prompt" placeholder="مثال: قطة رائدة فضاء تقف على المريخ في مجرة من الألوان المضيئة بأسلوب السايبربانك..."></textarea>
+                    <button id="generate-btn" class="btn primary">توليد اللوحة الفنية ✨</button>
+                    <p class="status-msg" id="status-msg"></p>
+                </div>
+                
+                <div class="preview-panel">
+                    <div id="image-frame" class="image-frame">
+                        <div class="placeholder-text" id="placeholder-text">الصورة ستظهر هنا</div>
+                        <img id="generated-img" class="hidden" src="" alt="Generated ART">
+                        <div id="loading-spinner" class="spinner hidden"></div>
+                    </div>
+                    <button id="mint-btn" class="btn gold hidden" disabled>🚀 سكّ الصوره كـ NFT الآن</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

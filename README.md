@@ -21,6 +21,11 @@ A hybrid application merging Web3 smart contracts with AI security analysis. Dev
 - **Tech Stack:** `Javascript`, `HTML5`, `CSS3`, `AI Heuristics`
 - **How to run:** Open the `index.html` file in your browser to experience the smooth, dark-mode audit dashboard.
 
+### 4. 🎨 AI NFT Image Generator (`/ai-nft-generator`)
+A truly innovative DApp unifying Generative AI and Web3. Users can prompt the AI to draw an imaginative image, and seamlessly mint the generated artwork directly as an NFT to their connected MetaMask wallet!
+- **Tech Stack:** `Vanilla JS (ES6)`, `Ethers.js`, `HTML/CSS`, `AI Simulation API`
+- **How to run:** Experience the studio by opening the `index.html` file in your browser. Be sure to have a Web3 extension active.
+
 ---
 
 ## 🛠️ Getting Started
